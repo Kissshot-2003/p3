@@ -11,6 +11,6 @@ keywords = ["terminal", "crt", "egui", "pty", "retro"]
 categories = ["command-line-utilities", "gui"]
 
 [dependencies]
-eframe = "0.37.0"
+eframe = "0.38.0"
 portable-pty = "0.9.0"
 vt100 = "0.18.1"
