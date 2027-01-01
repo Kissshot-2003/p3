@@ -849,7 +849,7 @@ const DEMO: &str = "\
 
 /// 32-bit BMP: no encoder dependency, and every image viewer reads it.
 fn write_bmp(path: &str, img: &egui::ColorImage) {
-    let (w, h) = (img.size[0], img.size[1]);
+    let (w, h) = (img.resolution()[0], img.resolution()[1]);
     let row = w * 4;
     let pad = (4 - row % 4) % 4;
     let data_len = (row + pad) * h;
@@ -871,7 +871,7 @@ fn write_bmp(path: &str, img: &egui::ColorImage) {
     out.extend_from_slice(&0u32.to_le_bytes());
     for y in (0..h).rev() {
         for x in 0..w {
-            let p = img.pixels[y * w + x];
+            let p = img.pixels()[y * w + x];
             out.push(p.b());
             out.push(p.g());
             out.push(p.r());
